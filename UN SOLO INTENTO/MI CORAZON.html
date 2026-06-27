@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Liss, Con Todo Mi Amor</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Georgia", serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7, #fad0c4);
+      color: #fff;
+      position: relative;
+    }
+
+    .fondo-corazones {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .corazon {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.25);
+      transform: rotate(45deg);
+      animation: flotar 10s linear infinite;
+    }
+
+    .corazon::before,
+    .corazon::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+    }
+
+    .corazon::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .corazon::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes flotar {
+      0% {
+        transform: translateY(100vh) rotate(45deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(405deg);
+        opacity: 0;
+      }
+    }
+
+    .contenedor {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 15px;
+    }
+
+    .carta {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 25px;
+      padding: 40px 30px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      animation: aparecer 2s ease;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: #fff;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .subtitulo {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      color: #fff9fb;
+      font-style: italic;
+    }
+
+    .mensaje {
+      font-size: 1.25rem;
+      line-height: 2;
+      text-align: justify;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+    }
+
+    .mensaje p {
+      margin-bottom: 18px;
+    }
+
+    .firma {
+      margin-top: 25px;
+      font-size: 1.4rem;
+      text-align: right;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .botones {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: #ffffff;
+      color: #d63384;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      background: #ffe6f0;
+    }
+
+    .frase-final {
+      margin-top: 25px;
+      font-size: 1.1rem;
+      color: #fffdfd;
+      animation: latido 1.5s infinite;
+    }
+
+    @keyframes latido {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      .mensaje {
+        font-size: 1.08rem;
+        line-height: 1.8;
+      }
+
+      .carta {
+        padding: 25px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="fondo-corazones" id="fondoCorazones"></div>
+
+  <div class="contenedor">
+    <div class="carta">
+      <h1>Para Ti</h1>
+      <div class="subtitulo">Una carta nacida desde lo más profundo de mi corazón</div>
+
+      <div class="mensaje">
+        <p>
+          Hoy quiero hablarte con el corazón en la mano, con la sinceridad más pura que existe dentro de mí.
+          No hay un solo día en el que no piense en ti, en tu sonrisa, en tu mirada y en todo lo que significas para mí.
+        </p>
+
+        <p>
+          Te he extrañado día con día, más de lo que las palabras pueden explicar. Hay vacíos que solo tu presencia llena,
+          recuerdos que siguen vivos dentro de mí y un amor que, a pesar del tiempo y de todo, sigue intacto.
+        </p>
+
+        <p>
+          Sigo amándote como la primera vez que te vi. Como ese instante en el que algo dentro de mí cambió para siempre.
+          Desde entonces, mi corazón aprendió a llevar tu nombre en cada latido.
+        </p>
+
+        <p>
+          Si hoy hago esto, es porque quiero que sepas cuánto deseo recuperar lo que alguna vez nos unió,
+          cuánto anhelo volver a caminar a tu lado, demostrarte con hechos que mi amor es real,
+          y que mi deseo más sincero es quedarme contigo, cuidarte, apoyarte y amarte con todo lo que soy.
+        </p>
+
+        <p>
+          No busco prometerte un amor perfecto, pero sí un amor verdadero. Un amor que luche, que valore,
+          que aprenda, que sane y que no se rinda fácilmente. Porque si algo tengo claro, es que sigues siendo
+          una de las personas más importantes de mi vida.
+        </p>
+
+        <p>
+          Ojalá esta carta pueda tocar tu corazón aunque sea un poquito, y recordarte que aquí sigue existiendo
+          alguien que te ama profundamente, que te extraña en silencio y que aún sueña con la oportunidad de volver
+          a estar a tu lado.
+        </p>
+
+        <p class="firma">
+          Con todo mi amor mas sincero
+          que puedo expresar en esta simple
+          carta y que aun sigo amandote
+          incondicionalmente❤️<br>
+        </p>
+      </div>
+
+      <div class="botones">
+        <button onclick="document.getElementById('musica').play()">Reproducir música</button>
+        <button onclick="mostrarMensaje()">Haz clic aquí</button>
+      </div>
+
+      <div class="frase-final" id="fraseExtra">
+        Tú sigues siendo el lugar al que mi corazón siempre quiere volver. ❤️
+      </div>
+    </div>
+  </div>
+
+  <audio id="musica" loop>
+    <source src="SIEMPREESTOYPATI.MP3" type="audio/mpeg">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+  <script>
+    const fondo = document.getElementById("fondoCorazones");
+
+    for (let i = 0; i < 30; i++) {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.animationDuration = 5 + Math.random() * 8 + "s";
+      corazon.style.opacity = Math.random();
+      corazon.style.transform = `scale(${0.5 + Math.random()}) rotate(45deg)`;
+      fondo.appendChild(corazon);
+    }
+
+    function mostrarMensaje() {
+      const frase = document.getElementById("fraseExtra");
+      frase.innerHTML = "Pase lo que pase, mi corazón nunca ha dejado de elegirte. ❤️";
+    }
+  </script>
+
+</body>
+</html>
